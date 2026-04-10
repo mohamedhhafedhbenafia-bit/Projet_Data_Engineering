@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+*.sqlite
+*.db
+tmp/
+data_lake/raw/
+data_lake/silver/
+datamart/*.sqlite
+

@@ -1,0 +1,32 @@
+project_name: denver_flight_delay_analysis
+business_question: >
+  Comprendre les retards des vols au départ de l'aéroport international de Denver
+  et identifier les causes principales pour aider à la priorisation opérationnelle.
+
+paths:
+  raw_base: ./data_lake/raw
+  silver_base: ./data_lake/silver
+  datamart_db: ./datamart/flight_delay_marts.sqlite
+  logs_dir: ./logs
+  tmp_dir: ./tmp
+
+sources:
+  flights_den:
+    path: ./DEN.csv.zip
+    dataset_name: flights_den
+  flights_phx:
+    path: ./PHX.csv.zip
+    dataset_name: flights_phx
+  weather_den:
+    path: ./weather_data_den.csv
+    dataset_name: weather_den
+  weather_phx:
+    path: ./weather_data_phx.csv
+    dataset_name: weather_phx
+
+defaults:
+  target_airport: DEN
+  benchmark_airport: PHX
+  jwt_secret: change-me-in-production
+  jwt_algorithm: HS256
+  api_page_size: 50

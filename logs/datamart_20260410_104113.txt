@@ -1,0 +1,12 @@
+2026-04-10 10:41:13,490 | INFO | Starting datamart creation
+2026-04-10 10:41:21,129 | ERROR | Spark datamart creation failed, switching to pandas fallback
+Traceback (most recent call last):
+  File "C:\Users\msi\Desktop\Projet_Data_Engineering\src\jobs\datamart.py", line 124, in main
+    silver = spark.read.parquet(str((silver_base / "curated_flights").resolve()))
+  File "C:\Users\msi\AppData\Local\Programs\Python\Python310\lib\site-packages\pyspark\sql\readwriter.py", line 642, in parquet
+    return self._df(self._jreader.parquet(_to_seq(self._spark._sc, paths)))
+  File "C:\Users\msi\AppData\Local\Programs\Python\Python310\lib\site-packages\py4j\java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "C:\Users\msi\AppData\Local\Programs\Python\Python310\lib\site-packages\pyspark\errors\exceptions\captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/C:/Users/msi/Desktop/Projet_Data_Engineering/data_lake/silver/curated_flights. SQLSTATE: 42K03
